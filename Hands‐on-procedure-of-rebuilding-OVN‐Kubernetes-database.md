@@ -19,6 +19,7 @@ https://access.redhat.com/articles/6963671
 
 ## Procedure 
 
+
     $ oc get clusterversion
     NAME      VERSION   AVAILABLE   PROGRESSING   SINCE   STATUS
     version   4.13.4    True        False         6d2h    Cluster version is 4.13.4 
@@ -30,17 +31,17 @@ https://access.redhat.com/articles/6963671
 
     $ for NODE in $(oc get nodes -o name --no-headers); do echo "Debug pod on node $NODE" ; oc debug $NODE -- chroot /host /bin/bash -c 
     'echo hello' ; sleep 2; done
-    Debug pod on node node/master-0.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Debug pod on node node/master-0.example.com
     Temporary namespace openshift-debug-8crxj is created for debugging node...
-    Starting pod/master-0shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+    Starting pod/master-0example-debug ...
     To use host binaries, run `chroot /host`
     hello
 
     Removing debug pod ...
     Temporary namespace openshift-debug-8crxj was removed.
-    Debug pod on node node/master-1.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Debug pod on node node/master-1.example.com
     Temporary namespace openshift-debug-b589x is created for debugging node...
-    Starting pod/master-1shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+    Starting pod/master-1example-debug ...
     To use host binaries, run `chroot /host`
     hello
 
@@ -81,33 +82,33 @@ https://access.redhat.com/articles/6963671
     South
     ····················
 
-    [quickcluster@upi-0 ~]$ for OVNNODEMASTER in $(oc get nodes -l node-role.kubernetes.io/master= -o custom-columns=NAME:.metadata.name --no-headers); \
+    $ for OVNNODEMASTER in $(oc get nodes -l node-role.kubernetes.io/master= -o custom-columns=NAME:.metadata.name --no-headers); \
     >   do echo "Deleting OVN-Kube Node on master $OVNNODEMASTER" ; \
     >   oc -n openshift-ovn-kubernetes delete --wait=false $(oc -n openshift-ovn-kubernetes get pod -l app=ovnkube-node --field-selector spec.nodeName=$OVNNODEMASTER -o name) ; sleep 4; \
     >   done
-    Deleting OVN-Kube Node on master master-0.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Deleting OVN-Kube Node on master master-0.example.com
     pod "ovnkube-node-tj52s" deleted
-    Deleting OVN-Kube Node on master master-1.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Deleting OVN-Kube Node on master master-1.example.com
     pod "ovnkube-node-cbfxx" deleted
-    Deleting OVN-Kube Node on master master-2.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Deleting OVN-Kube Node on master master-2.example.com
     pod "ovnkube-node-klh92" deleted
 
     $ for NODE in $(oc get nodes -l '!node-role.kubernetes.io/master' -o name --no-headers); \
     > do echo "Restarting OVS services on node $NODE" ; \
     > oc debug $NODE -- chroot /host /bin/bash -c 'systemctl restart ovs-vswitchd ovsdb-server' ; sleep 2; \
     > done
-    Restarting OVS services on node node/worker-0.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
-    Starting pod/worker-0shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+    Restarting OVS services on node node/worker-0.example.com
+    Starting pod/worker-0example-debug ...
     To use host binaries, run `chroot /host`
 
     Removing debug pod ...
-    Restarting OVS services on node node/worker-1.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
-    Starting pod/worker-1shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+    Restarting OVS services on node node/worker-1.example.com
+    Starting pod/worker-1example-debug ...
     To use host binaries, run `chroot /host`
 
     Removing debug pod ...
-    Restarting OVS services on node node/worker-2.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
-    Starting pod/worker-2shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+    Restarting OVS services on node node/worker-2.example.com
+    Starting pod/worker-2example-debug ...
     To use host binaries, run `chroot /host`
 
     Removing debug pod ...
@@ -117,11 +118,11 @@ https://access.redhat.com/articles/6963671
     >   do echo "Deleting OVN-Kube Node on node $OVNKUBENODE" ; \
     >   oc -n openshift-ovn-kubernetes delete --wait=false $(oc -n openshift-ovn-kubernetes get pod -l app=ovnkube-node --field-selector spec.nodeName=$OVNKUBENODE -o name) ; sleep 3; \
     >   done
-    Deleting OVN-Kube Node on node worker-0.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Deleting OVN-Kube Node on node worker-0.example.com
     pod "ovnkube-node-8ncff" deleted
-    Deleting OVN-Kube Node on node worker-1.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Deleting OVN-Kube Node on node worker-1.example.com
     pod "ovnkube-node-5fm88" deleted
-    Deleting OVN-Kube Node on node worker-2.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+    Deleting OVN-Kube Node on node worker-2.example.com
     pod "ovnkube-node-qnq5t" deleted
 
 While running the procedure, a pod was testing the below curl command toward a external website
