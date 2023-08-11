@@ -28,21 +28,21 @@ https://access.redhat.com/articles/6963671
     AllNodesAtLatestRevision
     3 nodes are at revision 16
 
-     $ for NODE in $(oc get nodes -o name --no-headers); do echo "Debug pod on node $NODE" ; oc debug $NODE -- chroot /host /bin/bash -c 
-     'echo hello' ; sleep 2; done
-     Debug pod on node node/master-0.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
-     Temporary namespace openshift-debug-8crxj is created for debugging node...
-     Starting pod/master-0shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
-     To use host binaries, run `chroot /host`
-     hello
+        $ for NODE in $(oc get nodes -o name --no-headers); do echo "Debug pod on node $NODE" ; oc debug $NODE -- chroot /host /bin/bash -c 
+        'echo hello' ; sleep 2; done
+        Debug pod on node node/master-0.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+        Temporary namespace openshift-debug-8crxj is created for debugging node...
+        Starting pod/master-0shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+        To use host binaries, run `chroot /host`
+        hello
 
-     Removing debug pod ...
-     Temporary namespace openshift-debug-8crxj was removed.
-     Debug pod on node node/master-1.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
-     Temporary namespace openshift-debug-b589x is created for debugging node...
-     Starting pod/master-1shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
-     To use host binaries, run `chroot /host`
-     hello
+        Removing debug pod ...
+        Temporary namespace openshift-debug-8crxj was removed.
+        Debug pod on node node/master-1.shrocp4upi413ovn.lab.upshift.rdu2.redhat.com
+        Temporary namespace openshift-debug-b589x is created for debugging node...
+        Starting pod/master-1shrocp4upi413ovnlabupshiftrdu2redhatcom-debug ...
+        To use host binaries, run `chroot /host`
+        hello
 
 
     $ for OVNMASTER in $(oc -n openshift-ovn-kubernetes get pods -l app=ovnkube-master -o custom-columns=NAME:.metadata.name --no-headers); \
