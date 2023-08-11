@@ -127,7 +127,7 @@ https://access.redhat.com/articles/6963671
 
 While running the procedure, a pod was testing the below curl command toward a external website
 
-    sh-4.4$ while true; do curl --noproxy '*' -L -k -w "total: %{time_total}  response: %{response_code}\\n" -o /dev/null -s "https://www.redhat.com"; sleep 2; done
+    sh-4.4$ while true; do curl --noproxy '*' -L -k -w "total: %{time_total}  response: %{response_code}\\n" -o /dev/null -s "https://www.example.com"; sleep 2; done
 
 At the moment of `ovn-kube-node` pod present in the the same node of the pod, the requests started to fail: 
 
