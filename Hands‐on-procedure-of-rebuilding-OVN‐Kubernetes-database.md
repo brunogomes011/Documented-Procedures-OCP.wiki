@@ -125,11 +125,13 @@ https://access.redhat.com/articles/6963671
     Deleting OVN-Kube Node on node worker-2.example.com
     pod "ovnkube-node-qnq5t" deleted
 
-While running the procedure, a pod was testing the below curl command toward a external website
+## Services perspective
+
+While running the procedure, a pod was testing the below curl command toward a external website:
 
     sh-4.4$ while true; do curl --noproxy '*' -L -k -w "total: %{time_total}  response: %{response_code}\\n" -o /dev/null -s "https://www.example.com"; sleep 2; done
 
-At the moment of `ovn-kube-node` pod present in the the same node of the pod, the requests started to fail: 
+At the moment of `ovn-kube-node` pod present in the the same node of the pod was deleted, the requests started to fail: 
 
     total: 0.648400  response: 200
     total: 19.917855  response: 000
