@@ -151,4 +151,11 @@ At the moment of `ovn-kube-node` pod present in the the same node of the pod was
 
 Considering that the command was being applied in each 2 seconds, we had an outage of almost 30 seconds. 
 
+In the API requests graph, there is a peak of API request at the moment of `ovn-kube-node`:
+
+![image](https://github.com/brunogomes011/Documented-Procedures-OCP/assets/71882931/75cc02ae-33ff-419f-ae80-f0a88da3ce4d)
+
+The etcd events increased consequentely as well: 
+
+![image](https://github.com/brunogomes011/Documented-Procedures-OCP/assets/71882931/c96c9093-659c-4120-88a9-6225ebe2458c)
 
